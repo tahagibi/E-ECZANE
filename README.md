@@ -1,2 +1,2 @@
 # E-ECZANE
-bizim proje
+içerdeki notu okuyun başlamadan
