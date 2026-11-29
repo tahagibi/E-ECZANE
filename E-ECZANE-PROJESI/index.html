@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang='tr'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>E-Eczane | Ana Sayfa</title>
+  <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+  <header>
+    <nav class='navbar navbar-expand-xl navbar-eczane' data-bs-theme='dark'>
+      <div class='container-fluid'>
+        <a class='navbar-brand' href='index.html'>E-ECZANE</a>
+        <button class='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#menu' aria-controls='menu' aria-expanded='false' aria-label='Menüyü aç'><span class='navbar-toggler-icon'></span></button>
+        <div class='collapse navbar-collapse' id='menu'>
+          <ul class='navbar-nav mx-auto'>
+            <li class='nav-item'><a class='nav-link active' href='index.html' aria-current='page' target="_blank">Ana Sayfa</a></li>
+            <li class='nav-item'><a class='nav-link' href='nobetci-eczaneler.html' target="_blank">Nöbetçi Eczaneler</a></li>
+            <li class='nav-item'><a class='nav-link' href='ilac-stok.html' target="_blank">İlaç &amp; Stok Takibi</a></li>
+            <li class='nav-item'><a class='nav-link' href='vitamin-takviye.html' target="_blank">Vitamin Rehberi</a></li>
+            <li class='nav-item'><a class='nav-link' href='sma-destek.html' target="_blank">Yardım Kampanyaları</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class='hero'>
+      <div class='container'>
+        <h1>Reçete kodunu gir, ilacını eczanede ayırt</h1>
+        <p class='lead'>İlacın hangi eczanede olduğunu gör ve 3 saat boyunca adına ayırt. Eczane eczane gezmene gerek kalmaz.</p>
+        <form class='recete-kutu' id='recete-form' novalidate>
+          <label for='recete-kodu'>Doktorundan aldığın reçete kodu</label>
+          <div class='row g-2'>
+            <div class='col-12 col-md'><input class='form-control form-control-lg' id='recete-kodu' type='text' placeholder='Herhangi bi ilaç kodu' autocomplete='off'></div>
+            <div class='col-12 col-md-auto'><button class='btn btn-kirmizi btn-lg' type='submit'>Reçetemi Sorgula ve İlaç Ayırt</button></div>
+          </div>
+          <p class='err' id='recete-hata' role='alert'></p>
+        </form>
+      </div>
+    </section>
+
+    <section class='stat-bandi'>
+      <div class='container'>
+        <div class='row g-3'>
+          <div class='col-6 col-lg-3'><div class='stat'><p class='sayi' id='stat-nobetci'>3</p><p class='mut'>Aktif nöbetçi eczane</p></div></div>
+          <div class='col-6 col-lg-3'><div class='stat stat-alarm'><p class='sayi' id='stat-alarm'>salladım</p><p class='mut'>Kırmızı alarmdaki ilaç</p></div></div>
+          <div class='col-6 col-lg-3'><div class='stat'><p class='sayi' id='stat-recete'>0</p><p class='mut'>Ayırtılan reçete</p></div></div>
+          <div class='col-6 col-lg-3'><div class='stat'><p class='sayi' id='stat-sma'>0 TL</p><p class='mut'>SMA destek fonu toplamı</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class='bolum'>
+      <div class='container'>
+        <h2 class='baslik'>Kritik stok kırmızı alarm</h2>
+        <p class='mut'>Stoğu 5 kutu ve altına düşen ilaçlar burada listelenir.</p>
+        <div class='row g-3' id='alarm-listesi'>
+          <div class='col-sm-6 col-xl-3'>
+            <div class='alarm-kart'><h3>İlaç 1</h3><p class='mut'>ilaç 1 özellik</p><p class='stok-sayi'>3 kutu</p><span class='badge pulse-alarm'>KRİTİK STOK - KIRMIZI ALARM</span></div>
+          </div>
+          <div class='col-sm-6 col-xl-3'>
+            <div class='alarm-kart'><h3>İlaç 2</h3><p class='mut'>ilaç 2 özellik</p><p class='stok-sayi'>2 kutu</p><span class='badge pulse-alarm'>KRİTİK STOK - KIRMIZI ALARM</span></div>
+          </div>
+          <div class='col-sm-6 col-xl-3'>
+            <div class='alarm-kart'><h3>İlaç 3</h3><p class='mut'>ilaç 3 özellik</p><p class='stok-sayi'>1 kutu</p><span class='badge pulse-alarm'>KRİTİK STOK - KIRMIZI ALARM</span></div>
+          </div>
+          <div class='col-sm-6 col-xl-3'>
+            <div class='alarm-kart'><h3>İlaç 4</h3><p class='mut'>ilaç 4 özellik</p><p class='stok-sayi'>4 kutu</p><span class='badge pulse-alarm'>KRİTİK STOK - KIRMIZI ALARM</span></div>
+          </div>
+        </div>
+        <a class='btn btn-turkuaz mt-3' href='ilac-stok.html' target="_blank">Stok takibine git</a>
+      </div>
+    </section>
+
+    <section class='bolum'>
+      <div class='container'>
+        <h2 class='baslik'>Nöbetçi eczaneler</h2>
+        <p class='mut'>Nöbet saatleri 19:00 - 08:30 arasındadır.</p>
+        <div class='row g-3' id='nobetci-onizleme'>
+          <div class='col-md-4'>
+            <div class='nobetci-kart'><span class='badge bg-success'>Nöbetçi</span><h3>Çankaya Merkez Eczanesi</h3><p class='mut'>Tunalı Hilmi Cad. No:45, Çankaya</p><p>0312 440 10 10</p></div>
+          </div>
+          <div class='col-md-4'>
+            <div class='nobetci-kart'><span class='badge bg-success'>Nöbetçi</span><h3>Kızılay Hayat Eczanesi</h3><p class='mut'>Gazi Mustafa Kemal Bulv. No:12, Kızılay</p><p>0312 418 22 33</p></div>
+          </div>
+          <div class='col-md-4'>
+            <div class='nobetci-kart'><span class='badge bg-success'>Nöbetçi</span><h3>Söğütözü Nova Eczanesi</h3><p class='mut'>Eskişehir Yolu No:152, Söğütözü</p><p>0312 285 44 55</p></div>
+          </div>
+        </div>
+        <a class='btn btn-turkuaz mt-3' href='nobetci-eczaneler.html' target="_blank">Tüm nöbetçi eczaneleri gör</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class='footer'>
+    <p>© E-Eczane</p>
+  </footer>
+
+  <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js'></script>
+
+</body>
+</html>
